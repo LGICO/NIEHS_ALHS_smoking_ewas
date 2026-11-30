@@ -44,13 +44,9 @@ Run the scripts from the repository root. The cleaned analytical dataset, `751_c
 
 - `18_genomic_inflation.R` — Calculates genomic-inflation statistics, performs BACON diagnostic analyses, and runs the European and transancestry permutation analyses.
 
-- `19_create_supplementary_tables.R` — Compiles analysis outputs into the supplementary-table Excel workbooks, with five numbered tables per workbook.
+- `19_extract_msa_idat_calls.R` — Command-line utility that extracts MSA SNP genotypes and inferred sex from paired IDAT files for sample-identity quality control.
 
-- `20_extract_msa_idat_calls.R` — Command-line utility that extracts MSA SNP genotypes and inferred sex from paired IDAT files for sample-identity quality control.
-
-- `21_compare_msa_axiom.py` — Cross-matches MSA SNP calls against Axiom genotypes, evaluates expected and best genetic matches, and identifies possible sample mismatches or swaps.
-
-- `22_check_snps.txt` — Example `bcftools`, R, and Python commands used to inspect the genotype VCF and run the MSA-Axiom identity workflow.
+- `20_compare_msa_axiom.py` — Cross-matches MSA SNP calls against Axiom genotypes, evaluates expected and best genetic matches, and identifies possible sample mismatches or swaps.
 
 - `99_basic_stats.R` — Performs quick descriptive checks of cohort counts, smoking variables, and participant characteristics.
 
@@ -99,8 +95,6 @@ NIEHS_ALHS_smoking_ewas/
     ├── perm/
     ├── reversion/
     ├── significant_models/
-    ├── supplementary_figures/
-    ├── supplementary_tables/
     ├── svyglm/
     ├── svyglm_anno/
     ├── table1/
