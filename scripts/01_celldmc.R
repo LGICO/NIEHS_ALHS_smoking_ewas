@@ -101,7 +101,7 @@ trend_sig <- cdmc_trend$dmct %>%
   as_tibble(rownames="CpG") %>%
   filter(DMC == 1)
 
-## Check monotonicity using the three post-ComBat pairwise models
+## Check monotonicity using the three pairwise smoking-status models
 trend_long <- trend_sig %>%
   pivot_longer(all_of(cell_types), names_to="Cell_type", values_to="Trend_direction") %>%
   filter(Trend_direction != 0)
