@@ -1,8 +1,5 @@
 ################################################################################
 ## Create supplementary tables workbooks with five tables per workbook
-##
-## Current analysis only: output
-## This script does not use the pre-ComBat analysis outputs.
 ################################################################################
 
 library(data.table)
