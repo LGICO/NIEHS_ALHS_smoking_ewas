@@ -38,7 +38,7 @@ dir.create("output/model_output/svyglm_anno", recursive=TRUE, showWarnings=FALSE
 dir.create("output/model_output/svyglm_significant_cpgs", recursive=TRUE, showWarnings=FALSE)
 dir.create("output/boxplots", recursive=TRUE, showWarnings=FALSE)
 fin <- list.files("output/model_output/svyglm", pattern="\\.csv$", full.names=TRUE)
-bonf<- 0.05/230325 
+bonf<- 0.05/230275
 tsv_path <- "references/MSA.hg38.manifest.gencode.v41.tsv.gz"
 manifest = fread(tsv_path)
 

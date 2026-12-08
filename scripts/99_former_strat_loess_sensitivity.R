@@ -350,7 +350,7 @@ annotations = build_annotations(genome = 'hg38', annotations = annots)
 ## SVYGLM
 ###############
 fin<- system('ls output/model_output/svyglm/*.csv',intern=T)
-bonf<- 0.05/230325 
+bonf<- 0.05/230275
 tsv_path <- "references/MSA.hg38.manifest.gencode.v41.tsv.gz"
 manifest = fread(tsv_path)
 
@@ -674,7 +674,7 @@ library(ChIPseeker)
 library(plyranges)
 #ahub <- AnnotationHub()
 #ahub["AH5086"]
-bonf<- 0.05/230325
+bonf<- 0.05/230275
 bonf_epic = 0.05/817235
 #sesameDataCache()
 manifest = fread(tsv_path)

@@ -25,7 +25,7 @@ dir.create("output/ecel1p1", recursive=TRUE, showWarnings=FALSE)
 
 tsv_path <- "references/MSA.hg38.manifest.tsv.gz"
 path = ""
-bonf<- 0.05/230325
+bonf<- 0.05/230275
 bonf_epic = 0.05/817235
 #sesameDataCache()
 manifest = fread(tsv_path)

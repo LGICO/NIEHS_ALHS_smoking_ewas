@@ -13,7 +13,7 @@ library(tidyr)
 library(ggpubr)
 library(dplyr)
 
-bonf <- 0.05/230325
+bonf <- 0.05/230275
 
 path <- ""
 boxplot_dir <- file.path(path, "output", "boxplots")

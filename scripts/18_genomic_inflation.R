@@ -1,7 +1,7 @@
 library(bacon)
 library(dplyr)
 library(data.table)
-bonf = 0.05/230325
+bonf = 0.05/230275
 dir.create("output/genomic_inflation", recursive=TRUE, showWarnings=FALSE)
 dir.create("output/genomic_inflation/significant", recursive=TRUE, showWarnings=FALSE)
 dir.create("output/genomic_inflation/full", recursive=TRUE, showWarnings=FALSE)

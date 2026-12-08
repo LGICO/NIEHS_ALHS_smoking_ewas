@@ -283,7 +283,7 @@ results_weighted_trans <- run_model(
 stopCluster(cl)
 
 ## Quick genome-wide counts using the same probe-design Bonferroni denominator.
-bonf <- 0.05/230325
+bonf <- 0.05/230275
 
 significant_counts <- data.frame(
   Model=c(

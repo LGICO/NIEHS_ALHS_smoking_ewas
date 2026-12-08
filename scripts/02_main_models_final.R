@@ -492,7 +492,7 @@ annotations = build_annotations(genome = 'hg38', annotations = annots)
 ## SVYGLM
 ###############
 fin<- system('ls output/svyglm/*.csv',intern=T)
-bonf<- 0.05/230325 
+bonf<- 0.05/230275
 tsv_path <- "references/MSA.hg38.manifest.gencode.v41.tsv.gz"
 manifest = fread(tsv_path)
 

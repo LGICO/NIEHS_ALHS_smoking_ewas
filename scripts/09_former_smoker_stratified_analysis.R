@@ -716,7 +716,7 @@ write.csv(results, "output/continuous/former_cont_TA_weighted.csv")
 ################################################################################################################
 library(data.table)
 
-bonf <- 0.05/230325
+bonf <- 0.05/230275
 manifest <- fread("references/MSA.hg38.manifest.gencode.v41.tsv.gz")
 
 analysis_dirs <- c(

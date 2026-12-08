@@ -1,7 +1,7 @@
 tsv_path <- "references/MSA.hg38.manifest.tsv.gz"
 path = ""
 dir.create("output/merged_ewas_comparison", recursive=TRUE, showWarnings=FALSE)
-bonf<- 0.05/230325
+bonf<- 0.05/230275
 bonf_epic = 0.05/817235
 #sesameDataCache()
 manifest = fread(tsv_path)

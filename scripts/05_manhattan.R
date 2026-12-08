@@ -13,7 +13,7 @@ dir.create("output/miami", recursive=TRUE, showWarnings=FALSE)
 tsv_path <- "references/MSA.hg38.manifest.tsv.gz"
 path = ""
 ## Run from the repository parent directory.
-bonf<- 0.05/230325
+bonf<- 0.05/230275
 bonf_epic = 0.05/817235
 #sesameDataCache()
 manifest = fread(tsv_path)
@@ -168,7 +168,7 @@ plot_miami<- function(smoke, form, path,output_pdf,mani_epic,bonf) {
                          expand = expansion(mult = c(0.02, 0))) + 
       geom_hline(yintercept = -log10(1e-5), color = "grey", linetype = "dashed", 
                  size = 0.5) +
-      geom_hline(yintercept = -log10(2.170808e-07), color = "#150c6b", linetype = "solid", 
+      geom_hline(yintercept = -log10(2.171317e-07), color = "#150c6b", linetype = "solid", 
                  size = 0.5) +
       labs(x = "", y = bquote(atop('Current smoker vs. Never smoker', '-log'[10]*'(p)'))) + 
       theme_classic() +
@@ -196,7 +196,7 @@ plot_miami<- function(smoke, form, path,output_pdf,mani_epic,bonf) {
                       expand = expansion(mult = c(0, 0.02))) + 
       geom_hline(yintercept = -log10(1e-5), color = "grey", linetype = "dashed", 
                  size = 0.5) +
-      geom_hline(yintercept = -log10(2.170808e-07), color = "#150c6b", linetype = "solid", 
+      geom_hline(yintercept = -log10(2.171317e-07), color = "#150c6b", linetype = "solid", 
                  size = 0.5) +
       labs(x = "", y = bquote(atop('Former smoker vs. Never smoker', '-log'[10]*'(p)'))) + 
       theme_classic() +
@@ -227,7 +227,7 @@ smokers=fread(file=paste0('output/svyglm_anno/unimputed_weighted_smokers_EWAS_Re
   dplyr::select(V1,CpG_chrm,CpG_beg,P,genesUniq)%>% filter(CpG_chrm %in% chrs)
 names(smokers)<- c("CpG","chr","pos","pvalue","gene")
 smokers$chr<-smokers$chr %>% str_replace("chr","") %>% as.numeric()
-CpGs <- smokers %>% filter(pvalue<=0.0000002170808) %>% dplyr::select(CpG)
+CpGs <- smokers %>% filter(pvalue<=0.0000002171317) %>% dplyr::select(CpG)
 
 #smokers$chromosome <- factor(smokers$chromosome, chrs)
 
@@ -235,7 +235,7 @@ formers=fread(file=paste0('output/svyglm_anno/unimputed_weighted_formersmokers_E
   dplyr::select(V1,CpG_chrm,CpG_beg,P,genesUniq)%>% filter(CpG_chrm %in% chrs)
 names(formers)<-c("CpG","chr","pos","pvalue","gene")
 formers$chr<-formers$chr %>% str_replace("chr","") %>% as.numeric()
-CpGf <- formers %>% filter(pvalue<=0.0000002170808) %>% dplyr::select(CpG)
+CpGf <- formers %>% filter(pvalue<=0.0000002171317) %>% dplyr::select(CpG)
 
 op<-'msa_no_overlap_london_model1_unweighted_euro_miami.pdf'
 plot_miami(smoke = smokers,form = formers,path = 'output/miami/',output_pdf = op,mani_epic = mani_epic,bonf = bonf)
@@ -249,7 +249,7 @@ smokers=fread(paste0('output/svyglm_anno/unimputed_weighted_smokers_EWAS_Results
   dplyr::select(V1,CpG_chrm,CpG_beg,P,genesUniq)%>% filter(CpG_chrm %in% chrs)
 names(smokers)<- c("CpG","chr","pos","pvalue","gene")
 smokers$chr<-smokers$chr %>% str_replace("chr","") %>% as.numeric()
-CpGs <- formers %>% filter(pvalue<=0.0000002170808) %>% dplyr::select(CpG)
+CpGs <- formers %>% filter(pvalue<=0.0000002171317) %>% dplyr::select(CpG)
 
 #smokers$chromosome <- factor(smokers$chromosome, chrs)
 
@@ -257,7 +257,7 @@ formers=fread(paste0('output/svyglm_anno/unimputed_weighted_formersmokers_EWAS_R
   dplyr::select(V1,CpG_chrm,CpG_beg,P,genesUniq)%>% filter(CpG_chrm %in% chrs)
 names(formers)<-c("CpG","chr","pos","pvalue","gene")
 formers$chr<-formers$chr %>% str_replace("chr","") %>% as.numeric()
-CpGf <- formers %>% filter(pvalue<=0.0000002170808) %>% dplyr::select(CpG)
+CpGf <- formers %>% filter(pvalue<=0.0000002171317) %>% dplyr::select(CpG)
 
 op<-'msa_no_overlap_london_model3_weighted_euro_miami.pdf'
 plot_miami(smoke = smokers,form = formers,path = 'output/miami/',output_pdf = op,mani_epic = mani_epic,bonf = bonf)
@@ -274,7 +274,7 @@ smokers=fread(paste0('output/svyglm_anno/unimputed_unweighted_smokers_EWAS_Resul
   dplyr::select(V1,CpG_chrm,CpG_beg,P,genesUniq)%>% filter(CpG_chrm %in% chrs)
 names(smokers)<- c("CpG","chr","pos","pvalue","gene")
 smokers$chr<-smokers$chr %>% str_replace("chr","") %>% as.numeric()
-CpGs <- formers %>% filter(pvalue<=0.0000002170808) %>% dplyr::select(CpG)
+CpGs <- formers %>% filter(pvalue<=0.0000002171317) %>% dplyr::select(CpG)
 
 #smokers$chromosome <- factor(smokers$chromosome, chrs)
 
@@ -282,7 +282,7 @@ formers=fread(paste0('output/svyglm_anno/unimputed_unweighted_formersmokers_EWAS
   dplyr::select(V1,CpG_chrm,CpG_beg,P,genesUniq)%>% filter(CpG_chrm %in% chrs)
 names(formers)<-c("CpG","chr","pos","pvalue","gene")
 formers$chr<-formers$chr %>% str_replace("chr","") %>% as.numeric()
-CpGf <- formers %>% filter(pvalue<=0.0000002170808) %>% dplyr::select(CpG)
+CpGf <- formers %>% filter(pvalue<=0.0000002171317) %>% dplyr::select(CpG)
 
 op<-'msa_no_overlap_london_model10_unweighted_transanc_miami.pdf'
 plot_miami(smoke = smokers,form = formers,path = 'output/miami/',output_pdf = op,mani_epic = mani_epic,bonf = bonf)
@@ -298,7 +298,7 @@ smokers=fread(paste0('output/svyglm_anno/unimputed_weighted_smokers_EWAS_Results
   dplyr::select(V1,CpG_chrm,CpG_beg,P,genesUniq)%>% filter(CpG_chrm %in% chrs)
 names(smokers)<- c("CpG","chr","pos","pvalue","gene")
 smokers$chr<-smokers$chr %>% str_replace("chr","") %>% as.numeric()
-CpGs <- formers %>% filter(pvalue<=0.0000002170808) %>% dplyr::select(CpG)
+CpGs <- formers %>% filter(pvalue<=0.0000002171317) %>% dplyr::select(CpG)
 
 #smokers$chromosome <- factor(smokers$chromosome, chrs)
 
@@ -306,7 +306,7 @@ formers=fread(paste0('output/svyglm_anno/unimputed_weighted_formersmokers_EWAS_R
   dplyr::select(V1,CpG_chrm,CpG_beg,P,genesUniq)%>% filter(CpG_chrm %in% chrs)
 names(formers)<-c("CpG","chr","pos","pvalue","gene")
 formers$chr<-formers$chr %>% str_replace("chr","") %>% as.numeric()
-CpGf <- formers %>% filter(pvalue<=0.0000002170808) %>% dplyr::select(CpG)
+CpGf <- formers %>% filter(pvalue<=0.0000002171317) %>% dplyr::select(CpG)
 
 op<-'msa_no_overlap_london_model12_weighted_transanc_miami.pdf'
 plot_miami(smoke = smokers,form = formers,path = 'output/miami/',output_pdf = op,mani_epic = mani_epic,bonf = bonf)
@@ -391,7 +391,7 @@ plot_miami_new_msa<- function(smoke, form, path,output_pdf,mani_epic,bonf) {
                        expand = expansion(mult = c(0.02, 0))) + 
     geom_hline(yintercept = -log10(1e-5), color = "grey", linetype = "dashed", 
                size = 0.5) +
-    geom_hline(yintercept = -log10(2.170808e-07), color = "#150c6b", linetype = "solid", 
+    geom_hline(yintercept = -log10(2.171317e-07), color = "#150c6b", linetype = "solid", 
                size = 0.5) +
     labs(x = "", y = bquote(atop('Current smoker vs. Never smoker', '-log'[10]*'(p)'))) + 
     theme_classic() +
@@ -416,7 +416,7 @@ plot_miami_new_msa<- function(smoke, form, path,output_pdf,mani_epic,bonf) {
                     expand = expansion(mult = c(0, 0.02))) + 
     geom_hline(yintercept = -log10(1e-5), color = "grey", linetype = "dashed", 
                size = 0.5) +
-    geom_hline(yintercept = -log10(2.170808e-07), color = "#150c6b", linetype = "solid", 
+    geom_hline(yintercept = -log10(2.171317e-07), color = "#150c6b", linetype = "solid", 
                size = 0.5) +
     labs(x = "", y = bquote(atop('Former smoker vs. Never smoker', '-log'[10]*'(p)'))) + 
     theme_classic() +
@@ -459,7 +459,7 @@ smokers=fread(file=paste0('output/svyglm_anno/unimputed_unweighted_smokers_EWAS_
   dplyr::select(V1,CpG_chrm,CpG_beg,P,genesUniq)%>% filter(CpG_chrm %in% chrs)
 names(smokers)<- c("CpG","chr","pos","pvalue","gene")
 smokers$chr<-smokers$chr %>% str_replace("chr","") %>% as.numeric()
-CpGs <- smokers %>% filter(pvalue<=0.0000002170808) %>% dplyr::select(CpG)
+CpGs <- smokers %>% filter(pvalue<=0.0000002171317) %>% dplyr::select(CpG)
 
 #smokers$chromosome <- factor(smokers$chromosome, chrs)
 
@@ -467,7 +467,7 @@ formers=fread(file=paste0('output/svyglm_anno/unimputed_unweighted_formersmokers
   dplyr::select(V1,CpG_chrm,CpG_beg,P,genesUniq)%>% filter(CpG_chrm %in% chrs)
 names(formers)<-c("CpG","chr","pos","pvalue","gene")
 formers$chr<-formers$chr %>% str_replace("chr","") %>% as.numeric()
-CpGf <- formers %>% filter(pvalue<=0.0000002170808) %>% dplyr::select(CpG)
+CpGf <- formers %>% filter(pvalue<=0.0000002171317) %>% dplyr::select(CpG)
 
 op <-'msa_new_cpg_model1_unweighted_euro_miami.pdf'
 plot_miami_new_msa(smoke = smokers,form = formers,path = 'output/miami/',output_pdf = op,mani_epic = mani_epic,bonf = bonf)
@@ -477,7 +477,7 @@ smokers=fread(paste0('output/svyglm_anno/unimputed_weighted_smokers_EWAS_Results
   dplyr::select(V1,CpG_chrm,CpG_beg,P,genesUniq)%>% filter(CpG_chrm %in% chrs)
 names(smokers)<- c("CpG","chr","pos","pvalue","gene")
 smokers$chr<-smokers$chr %>% str_replace("chr","") %>% as.numeric()
-CpGs <- formers %>% filter(pvalue<=0.0000002170808) %>% dplyr::select(CpG)
+CpGs <- formers %>% filter(pvalue<=0.0000002171317) %>% dplyr::select(CpG)
 
 #smokers$chromosome <- factor(smokers$chromosome, chrs)
 
@@ -485,7 +485,7 @@ formers=fread(paste0('output/svyglm_anno/unimputed_weighted_formersmokers_EWAS_R
   dplyr::select(V1,CpG_chrm,CpG_beg,P,genesUniq)%>% filter(CpG_chrm %in% chrs)
 names(formers)<-c("CpG","chr","pos","pvalue","gene")
 formers$chr<-formers$chr %>% str_replace("chr","") %>% as.numeric()
-CpGf <- formers %>% filter(pvalue<=0.0000002170808) %>% dplyr::select(CpG)
+CpGf <- formers %>% filter(pvalue<=0.0000002171317) %>% dplyr::select(CpG)
 op <-'msa_new_cpg_model3_weighted_euro_miami.pdf'
 plot_miami_new_msa(smoke = smokers,form = formers,path = 'output/miami/',output_pdf = op,mani_epic = mani_epic,bonf = bonf)
 
@@ -498,7 +498,7 @@ smokers=fread(paste0('output/svyglm_anno/unimputed_unweighted_smokers_EWAS_Resul
   dplyr::select(V1,CpG_chrm,CpG_beg,P,genesUniq)%>% filter(CpG_chrm %in% chrs)
 names(smokers)<- c("CpG","chr","pos","pvalue","gene")
 smokers$chr<-smokers$chr %>% str_replace("chr","") %>% as.numeric()
-CpGs <- formers %>% filter(pvalue<=0.0000002170808) %>% dplyr::select(CpG)
+CpGs <- formers %>% filter(pvalue<=0.0000002171317) %>% dplyr::select(CpG)
 
 #smokers$chromosome <- factor(smokers$chromosome, chrs)
 
@@ -506,7 +506,7 @@ formers=fread(paste0('output/svyglm_anno/unimputed_unweighted_formersmokers_EWAS
   dplyr::select(V1,CpG_chrm,CpG_beg,P,genesUniq)%>% filter(CpG_chrm %in% chrs)
 names(formers)<-c("CpG","chr","pos","pvalue","gene")
 formers$chr<-formers$chr %>% str_replace("chr","") %>% as.numeric()
-CpGf <- formers %>% filter(pvalue<=0.0000002170808) %>% dplyr::select(CpG)
+CpGf <- formers %>% filter(pvalue<=0.0000002171317) %>% dplyr::select(CpG)
 op <-'msa_new_cpg_model10_unweighted_transanc_miami.pdf'
 plot_miami_new_msa(smoke = smokers,form = formers,path = 'output/miami/',output_pdf = op,mani_epic = mani_epic,bonf = bonf)
 
@@ -518,7 +518,7 @@ smokers=fread(paste0('output/svyglm_anno/unimputed_weighted_smokers_EWAS_Results
   dplyr::select(V1,CpG_chrm,CpG_beg,P,genesUniq)%>% filter(CpG_chrm %in% chrs)
 names(smokers)<- c("CpG","chr","pos","pvalue","gene")
 smokers$chr<-smokers$chr %>% str_replace("chr","") %>% as.numeric()
-CpGs <- formers %>% filter(pvalue<=0.0000002170808) %>% dplyr::select(CpG)
+CpGs <- formers %>% filter(pvalue<=0.0000002171317) %>% dplyr::select(CpG)
 
 #smokers$chromosome <- factor(smokers$chromosome, chrs)
 
@@ -526,7 +526,7 @@ formers=fread(paste0('output/svyglm_anno/unimputed_weighted_formersmokers_EWAS_R
   dplyr::select(V1,CpG_chrm,CpG_beg,P,genesUniq)%>% filter(CpG_chrm %in% chrs)
 names(formers)<-c("CpG","chr","pos","pvalue","gene")
 formers$chr<-formers$chr %>% str_replace("chr","") %>% as.numeric()
-CpGf <- formers %>% filter(pvalue<=0.0000002170808) %>% dplyr::select(CpG)
+CpGf <- formers %>% filter(pvalue<=0.0000002171317) %>% dplyr::select(CpG)
 op <-'msa_new_cpg_model12_weighted_transanc_miami.pdf'
 plot_miami_new_msa(smoke = smokers,form = formers,path = 'output/miami/',output_pdf = op,mani_epic = mani_epic,bonf = bonf)
 
@@ -670,7 +670,7 @@ smokers=fread(file=paste0('output/svyglm_anno/unimputed_unweighted_smokers_EWAS_
   dplyr::select(V1,CpG_chrm,CpG_beg,P,genesUniq)%>% filter(CpG_chrm %in% chrs)
 names(smokers)<- c("CpG","chr","pos","pvalue","gene")
 smokers$chr<-smokers$chr %>% str_replace("chr","") %>% as.numeric()
-CpGs <- smokers %>% filter(pvalue<=0.0000002170808) %>% dplyr::select(CpG)
+CpGs <- smokers %>% filter(pvalue<=0.0000002171317) %>% dplyr::select(CpG)
 
 #smokers$chromosome <- factor(smokers$chromosome, chrs)
 
@@ -678,7 +678,7 @@ formers=fread(file=paste0('output/svyglm_anno/unimputed_unweighted_formersmokers
   dplyr::select(V1,CpG_chrm,CpG_beg,P,genesUniq)%>% filter(CpG_chrm %in% chrs)
 names(formers)<-c("CpG","chr","pos","pvalue","gene")
 formers$chr<-formers$chr %>% str_replace("chr","") %>% as.numeric()
-CpGf <- formers %>% filter(pvalue<=0.0000002170808) %>% dplyr::select(CpG)
+CpGf <- formers %>% filter(pvalue<=0.0000002171317) %>% dplyr::select(CpG)
 
 op <-'msa_new_cpg_model1_unweighted_euro_stacked.pdf'
 plot_miami_new_msa(smoke = smokers,form = formers,path = 'output/miami/',output_pdf = op,mani_epic = mani_epic,bonf = bonf)
@@ -690,7 +690,7 @@ smokers=fread(paste0('output/svyglm_anno/unimputed_weighted_smokers_EWAS_Results
   dplyr::select(V1,CpG_chrm,CpG_beg,P,genesUniq)%>% filter(CpG_chrm %in% chrs)
 names(smokers)<- c("CpG","chr","pos","pvalue","gene")
 smokers$chr<-smokers$chr %>% str_replace("chr","") %>% as.numeric()
-CpGs <- formers %>% filter(pvalue<=0.0000002170808) %>% dplyr::select(CpG)
+CpGs <- formers %>% filter(pvalue<=0.0000002171317) %>% dplyr::select(CpG)
 
 #smokers$chromosome <- factor(smokers$chromosome, chrs)
 
@@ -698,7 +698,7 @@ formers=fread(paste0('output/svyglm_anno/unimputed_weighted_formersmokers_EWAS_R
   dplyr::select(V1,CpG_chrm,CpG_beg,P,genesUniq)%>% filter(CpG_chrm %in% chrs)
 names(formers)<-c("CpG","chr","pos","pvalue","gene")
 formers$chr<-formers$chr %>% str_replace("chr","") %>% as.numeric()
-CpGf <- formers %>% filter(pvalue<=0.0000002170808) %>% dplyr::select(CpG)
+CpGf <- formers %>% filter(pvalue<=0.0000002171317) %>% dplyr::select(CpG)
 
 op <-'msa_new_cpg_model3_weighted_euro_stacked.pdf'
 plot_miami_new_msa(smoke = smokers,form = formers,path = 'output/miami/',output_pdf = op,mani_epic = mani_epic,bonf = bonf)
@@ -712,7 +712,7 @@ smokers=fread(paste0('output/svyglm_anno/unimputed_unweighted_smokers_EWAS_Resul
   dplyr::select(V1,CpG_chrm,CpG_beg,P,genesUniq)%>% filter(CpG_chrm %in% chrs)
 names(smokers)<- c("CpG","chr","pos","pvalue","gene")
 smokers$chr<-smokers$chr %>% str_replace("chr","") %>% as.numeric()
-CpGs <- formers %>% filter(pvalue<=0.0000002170808) %>% dplyr::select(CpG)
+CpGs <- formers %>% filter(pvalue<=0.0000002171317) %>% dplyr::select(CpG)
 
 #smokers$chromosome <- factor(smokers$chromosome, chrs)
 
@@ -720,7 +720,7 @@ formers=fread(paste0('output/svyglm_anno/unimputed_unweighted_formersmokers_EWAS
   dplyr::select(V1,CpG_chrm,CpG_beg,P,genesUniq)%>% filter(CpG_chrm %in% chrs)
 names(formers)<-c("CpG","chr","pos","pvalue","gene")
 formers$chr<-formers$chr %>% str_replace("chr","") %>% as.numeric()
-CpGf <- formers %>% filter(pvalue<=0.0000002170808) %>% dplyr::select(CpG)
+CpGf <- formers %>% filter(pvalue<=0.0000002171317) %>% dplyr::select(CpG)
 
 op <-'msa_new_cpg_model10_unweighted_transanc_stacked.pdf'
 plot_miami_new_msa(smoke = smokers,form = formers,path = 'output/miami/',output_pdf = op,mani_epic = mani_epic,bonf = bonf)
@@ -732,7 +732,7 @@ smokers=fread(paste0('output/svyglm_anno/unimputed_weighted_smokers_EWAS_Results
   dplyr::select(V1,CpG_chrm,CpG_beg,P,genesUniq)%>% filter(CpG_chrm %in% chrs)
 names(smokers)<- c("CpG","chr","pos","pvalue","gene")
 smokers$chr<-smokers$chr %>% str_replace("chr","") %>% as.numeric()
-CpGs <- formers %>% filter(pvalue<=0.0000002170808) %>% dplyr::select(CpG)
+CpGs <- formers %>% filter(pvalue<=0.0000002171317) %>% dplyr::select(CpG)
 
 #smokers$chromosome <- factor(smokers$chromosome, chrs)
 
@@ -740,7 +740,7 @@ formers=fread(paste0('output/svyglm_anno/unimputed_weighted_formersmokers_EWAS_R
   dplyr::select(V1,CpG_chrm,CpG_beg,P,genesUniq)%>% filter(CpG_chrm %in% chrs)
 names(formers)<-c("CpG","chr","pos","pvalue","gene")
 formers$chr<-formers$chr %>% str_replace("chr","") %>% as.numeric()
-CpGf <- formers %>% filter(pvalue<=0.0000002170808) %>% dplyr::select(CpG)
+CpGf <- formers %>% filter(pvalue<=0.0000002171317) %>% dplyr::select(CpG)
 
 op <-'msa_new_cpg_model12_weighted_transanc_stacked.pdf'
 plot_miami_new_msa(smoke = smokers,form = formers,path = 'output/miami/',output_pdf = op,mani_epic = mani_epic,bonf = bonf)
