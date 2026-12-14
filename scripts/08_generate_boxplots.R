@@ -15,7 +15,7 @@ library(dplyr)
 
 bonf <- 0.05/230275
 
-path <- ""
+path <- "./"
 boxplot_dir <- file.path(path, "output", "boxplots")
 dir.create(boxplot_dir, recursive=TRUE, showWarnings=FALSE)
 

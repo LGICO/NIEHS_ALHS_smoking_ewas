@@ -186,6 +186,7 @@ categorical_pairwise <- bind_rows(lapply(names(categorical_info), function(label
   
   bind_rows(lapply(comparisons, function(groups) {
     dat <- test_data %>% filter(Smoking_group %in% groups)
+    if(v == "ANYETS_table") dat <- dat %>% filter(ANYETS_table %in% c("No", "Yes"))
     tab <- table(droplevels(dat$Smoking_group), dat[[v]], useNA="no")
     expected <- suppressWarnings(chisq.test(tab)$expected)
     test <- if(any(expected < 5)) fisher.test(tab) else chisq.test(tab, correct=FALSE)

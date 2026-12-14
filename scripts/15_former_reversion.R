@@ -179,7 +179,7 @@ fit_reversion <- function(meth, dat1, weighted=FALSE, trans=FALSE,
     
     rhs <- c('reversion_group','ANYETS')
     if (trans) rhs <- c(rhs,'European')
-    if (!weighted || !trans) rhs <- c(rhs,'LHSSCREEN_12142015')
+    if (!weighted) rhs <- c(rhs,'LHSSCREEN_12142015')
     rhs <- c(rhs,'Gender','LH_BMI','AgeAtHomeVisit','STATE',
              'B','NK','CD4T','CD8T','Mono','Neutro','Eosino',
              paste0('PC',1:10))
@@ -188,7 +188,9 @@ fit_reversion <- function(meth, dat1, weighted=FALSE, trans=FALSE,
     mdl <- svyglm(formula=mdl.formula, design=dat)
     b <- coef(mdl)
     V <- vcov(mdl)
-    df <- mdl$df.residual
+    ## Match the primary weighted EWAS Wald z tests.
+    ## Use the same reference distribution for TOST and its 90% CI.
+    df <- if (weighted) Inf else mdl$df.residual
     
     p_two_sided <- function(tvalue) {
       if (is.finite(df) && df>0) 2*pt(abs(tvalue),df=df,lower.tail=FALSE) else 2*pnorm(abs(tvalue),lower.tail=FALSE)
@@ -413,8 +415,8 @@ summary_model10 <- run_reversion_model(betap,pheno,'model10_unweighted_trans',
 ############################################################################################################
 ## Asthma weights used in the existing European weighted model
 p_asthma_overall <- 0.06852481
-n_asthma <- 186
-n_nonasthma <- 4579
+n_asthma <- sum(pheno_pc$LHSSCREEN_12142015 == 1)
+n_nonasthma <- sum(pheno_pc$LHSSCREEN_12142015 == 0)
 p_asthma_nested <- n_asthma/(n_asthma+n_nonasthma)
 p_nonasthma_overall <- 1-p_asthma_overall
 p_nonasthma_nested <- 1-p_asthma_nested

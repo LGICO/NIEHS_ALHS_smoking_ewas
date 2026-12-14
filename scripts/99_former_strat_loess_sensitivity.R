@@ -50,7 +50,7 @@ pheno$European=as.factor(pheno$European)
 
 pheno$Gender <- as.factor(pheno$Gender)
 pheno$inrdsx <-as.factor(pheno$inrdsx)
-pheno <- pheno %>% mutate( ANYETS = case_when(ANYETS =="No"~0,ANYETS=="Yes"~1))
+pheno <- pheno %>% mutate( ANYETS = case_when(ANYETS =="No"~0,ANYETS=="Yes"~1,.default=99))
 pheno <- pheno %>% mutate(LHSSCREEN_12142015 = case_when(LHSSCREEN_12142015 == "Control"~0,LHSSCREEN_12142015 == "Case"~1))
 pheno <- pheno %>% mutate(Gender = case_when(Gender == 'male'~0,Gender=='female'~1))
 pheno <- pheno %>% mutate(STATE = case_when(STATE == 'IA'~0,STATE=='NC'~1))
@@ -221,8 +221,8 @@ write.csv(results, "output/model_output/svyglm/unimputed_weighted_formersmokers_
 ## CellDMC
 library(EpiDISH)
 ## Split the data into never former and never current
-pheno <- pheno %>% mutate( ANYETS = case_when(ANYETS ==0~"No",ANYETS==1~"Yes",.default = "M"))
-pheno$ANYETS <- factor(pheno$ANYETS,levels=c("No","Yes","M"))
+pheno <- pheno %>% mutate( ANYETS = case_when(ANYETS ==0~"No",ANYETS==1~"Yes",.default = "99"))
+pheno$ANYETS <- factor(pheno$ANYETS,levels=c("No","Yes","99"))
 nf = pheno %>% filter(LH_smoke_status == 0 | LH_smoke_status == 1)
 nc = pheno %>% filter(LH_smoke_status == 0 | LH_smoke_status == 2)
 fc = pheno %>% filter(LH_smoke_status == 1 | LH_smoke_status == 2)

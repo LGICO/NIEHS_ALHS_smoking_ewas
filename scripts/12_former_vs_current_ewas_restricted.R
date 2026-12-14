@@ -3,7 +3,7 @@ library(data.table)
 library(survey)
 library(parallel)
 
-project_dir <- ""
+project_dir <- "."
 input_file <- "751_clean_pc.rdata"
 output_dir <- file.path(
   project_dir,
@@ -33,10 +33,9 @@ anyets_raw <- as.character(pheno$ANYETS)
 pheno$ANYETS <- dplyr::case_when(
   anyets_raw %in% c("No", "0") ~ "No",
   anyets_raw %in% c("Yes", "1") ~ "Yes",
-  anyets_raw %in% c("M", "Missing", "Unknown", "99") ~ "Missing",
-  TRUE ~ NA_character_
+  TRUE ~ "99"
 )
-pheno$ANYETS <- factor(pheno$ANYETS, levels=c("No", "Yes", "Missing"))
+pheno$ANYETS <- factor(pheno$ANYETS, levels=c("No", "Yes", "99"))
 
 screen_raw <- as.character(pheno$LHSSCREEN_12142015)
 pheno$LHSSCREEN_12142015 <- dplyr::case_when(
@@ -163,9 +162,10 @@ extract_former_current <- function(mdl, meth, dat1, use_t=FALSE) {
     p_value <- 2*pnorm(abs(statistic), lower.tail=FALSE)
   }
 
-  N <- sum(!is.na(meth))
-  n_former <- sum(!is.na(meth) & dat1$LH_smoke_status == "Former")
-  n_current <- sum(!is.na(meth) & dat1$LH_smoke_status == "Current")
+  mf <- model.frame(mdl)
+  N <- nrow(mf)
+  n_former <- sum(mf$LH_smoke_status == "Former")
+  n_current <- sum(mf$LH_smoke_status == "Current")
 
   out <- c(estimate, se, statistic, p_value, N, n_former, n_current)
   names(out) <- c("Beta", "SE", "tstat", "P", "N", "N.exp", "N.unexp")

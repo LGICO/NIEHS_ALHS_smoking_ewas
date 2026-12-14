@@ -5,7 +5,7 @@ library(tibble)
 library(data.table)
 library(ggplot2)
 
-project_dir <- ""
+project_dir <- "."
 output_dir <- file.path(project_dir, "output", "age_ecel1p1")
 dir.create(output_dir, recursive=TRUE, showWarnings=FALSE)
 

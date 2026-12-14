@@ -48,11 +48,17 @@ Run the scripts from the repository root. The cleaned analytical dataset, `751_c
 
 - `20_compare_msa_axiom.py` — Cross-matches MSA SNP calls against Axiom genotypes, evaluates expected and best genetic matches, and identifies possible sample mismatches or swaps.
 
+- `21_former_vs_current_ewas_exclude_lt1yr.R` — Repeats the weighted former-versus-current EWAS after excluding former smokers who quit less than one year before blood draw and compares the results with script 12.
+
+- `22_former_smoker_5yr_inclusive.R` — Runs weighted cessation sensitivity analyses with exactly five years assigned to the earlier group and exports genome-wide and RUNX1 results.
+
 - `99_basic_stats.R` — Performs quick descriptive checks of cohort counts, smoking variables, and participant characteristics.
 
 - `99_cpg_overlap.R` — Performs supporting CpG overlap comparisons among MSA, EPIC, and the principal smoking models.
 
 - `99_former_strat_loess_sensitivity.R` — Contains supporting and legacy former-smoker, CellDMC, and ECEL1P1 sensitivity analyses and plots.
+
+For the current-versus-never asthma case/control tables, use the unimputed outputs from script 02. Script 18 uses those primary EWAS outputs and accepts `GI_CPUS` to set the maximum number of permutation workers.
 
 ## Directory structure
 
@@ -82,6 +88,7 @@ NIEHS_ALHS_smoking_ewas/
     ├── five_year/
     ├── former_stratified/
     ├── former_vs_current/
+    ├── former_vs_current_exclude_lt1yr/
     ├── genomic_inflation/
     │   ├── full/
     │   └── significant/

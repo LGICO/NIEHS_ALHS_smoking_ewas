@@ -4,7 +4,7 @@ library(survey)
 library(lmtest)
 library(parallel)
 
-project_dir <- ""
+project_dir <- "."
 load('751_clean_pc.rdata')
 
 betap <- t(betas_miss_masked)

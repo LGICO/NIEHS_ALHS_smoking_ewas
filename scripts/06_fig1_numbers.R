@@ -1,6 +1,6 @@
 library(data.table)
 
-project_dir <- ""
+project_dir <- "."
 sig_dir <- file.path(project_dir, "output/significant_models")
 dir.create(sig_dir, recursive=TRUE, showWarnings=FALSE)
 

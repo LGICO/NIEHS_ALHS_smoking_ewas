@@ -83,7 +83,7 @@ ecel_probe<-c(
 ) 
 
 ## We are going to collapse everything into CpGs from probeIDs
-cb_ecel <- cb %>% dplyr::filter(probeID %in% ecel_probe) %>% dplyr::mutate(probeID=gsub("\\_.*","",probeID)) %>% group_by(probeID) %>% summarise(across(everything(), list(mean)))
+cb_ecel <- cb %>% dplyr::filter(probeID %in% ecel_probe) %>% dplyr::mutate(probeID=gsub("\\_.*","",probeID)) %>% group_by(probeID) %>% summarise(across(everything(), list(~mean(.x, na.rm=TRUE))))
 rownames(cb_ecel) <- cb_ecel$probeID
 mani_ecel <-mani_cpg
 mcols(mani_ecel)<-cb[names(mani_ecel), ,on=.(probeID)]

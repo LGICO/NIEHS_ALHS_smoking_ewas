@@ -112,12 +112,13 @@ f.RLM.Adj.Robust.unwgt <- function(meth, dat1) {
                                PC1 + PC2 + PC3 + PC4 + PC5 + PC6 + PC7 + PC8 + PC9 + PC10")) 
   mdl <- svyglm(formula = mdl.formula, design = dat)
   cf <- summary(mdl)
-  N <- sum(!is.na(meth))
-  n.exp <- sum(!is.na(dat$variables$y) & dat$variables$LH_smoke_status == 2)
-  n.unexp <- sum(!is.na(dat$variables$y) & dat$variables$LH_smoke_status == 0)
-  coef = cf$coefficients[3,"Estimate"]
-  se = cf$coefficients[3,"Std. Error"]
-  p.value = cf$coefficients[3,"Pr(>|t|)"]
+  smoke <- as.character(model.frame(mdl)$LH_smoke_status)
+  N <- length(smoke)
+  n.exp <- sum(smoke == "2")
+  n.unexp <- sum(smoke == "0")
+  coef = cf$coefficients["LH_smoke_status2","Estimate"]
+  se = cf$coefficients["LH_smoke_status2","Std. Error"]
+  p.value = cf$coefficients["LH_smoke_status2","Pr(>|t|)"]
   out = c(coef, se, p.value, N, n.exp, n.unexp) 
   names(out) = c("Beta","SE", "P", "N", "N.exp", "N.unexp"); return(out) 
 }
@@ -267,12 +268,13 @@ f.RLM.Adj.Robust.unwgt <- function(meth, dat1) {
                                PC1 + PC2 + PC3 + PC4 + PC5 + PC6 + PC7 + PC8 + PC9 + PC10")) 
   mdl <- svyglm(formula = mdl.formula, design = dat)
   cf <- summary(mdl)
-  N <- sum(!is.na(meth))
-  n.exp <- sum(!is.na(dat$variables$y) & dat$variables$LH_smoke_status == 2)
-  n.unexp <- sum(!is.na(dat$variables$y) & dat$variables$LH_smoke_status == 0)
-  coef = cf$coefficients[3,"Estimate"]
-  se = cf$coefficients[3,"Std. Error"]
-  p.value = cf$coefficients[3,"Pr(>|t|)"]
+  smoke <- as.character(model.frame(mdl)$LH_smoke_status)
+  N <- length(smoke)
+  n.exp <- sum(smoke == "2")
+  n.unexp <- sum(smoke == "0")
+  coef = cf$coefficients["LH_smoke_status2","Estimate"]
+  se = cf$coefficients["LH_smoke_status2","Std. Error"]
+  p.value = cf$coefficients["LH_smoke_status2","Pr(>|t|)"]
   out = c(coef, se, p.value, N, n.exp, n.unexp) 
   names(out) = c("Beta","SE", "P", "N", "N.exp", "N.unexp"); return(out) 
 }
@@ -445,12 +447,13 @@ f.RLM.Adj.Robust.unwgt <- function(meth, dat1) {
                                PC1 + PC2 + PC3 + PC4 + PC5 + PC6 + PC7 + PC8 + PC9 + PC10")) 
   mdl <- svyglm(formula = mdl.formula, design = dat)
   cf <- summary(mdl)
-  N <- sum(!is.na(meth))
-  n.exp <- sum(!is.na(dat$y) & dat$LH_smoke_status == 2)
-  n.unexp <- sum(!is.na(dat$y) & dat$LH_smoke_status == 0)
-  coef = cf$coefficients[2,"Estimate"]
-  se = cf$coefficients[2,"Std. Error"]
-  p.value = cf$coefficients[2,"Pr(>|t|)"]
+  smoke <- as.character(model.frame(mdl)$LH_smoke_status)
+  N <- length(smoke)
+  n.exp <- sum(smoke == "1")
+  n.unexp <- sum(smoke == "0")
+  coef = cf$coefficients["LH_smoke_status1","Estimate"]
+  se = cf$coefficients["LH_smoke_status1","Std. Error"]
+  p.value = cf$coefficients["LH_smoke_status1","Pr(>|t|)"]
   out = c(coef, se, p.value, N, n.exp, n.unexp) 
   names(out) = c("Beta","SE", "P", "N", "N.exp", "N.unexp"); return(out) 
 }
@@ -601,12 +604,13 @@ f.RLM.Adj.Robust.unwgt <- function(meth, dat1) {
                                PC1 + PC2 + PC3 + PC4 + PC5 + PC6 + PC7 + PC8 + PC9 + PC10")) 
   mdl <- svyglm(formula = mdl.formula, design = dat)
   cf <- summary(mdl)
-  N <- sum(!is.na(meth))
-  n.exp <- sum(!is.na(dat$y) & dat$LH_smoke_status == 2)
-  n.unexp <- sum(!is.na(dat$y) & dat$LH_smoke_status == 0)
-  coef = cf$coefficients[2,"Estimate"]
-  se = cf$coefficients[2,"Std. Error"]
-  p.value = cf$coefficients[2,"Pr(>|t|)"]
+  smoke <- as.character(model.frame(mdl)$LH_smoke_status)
+  N <- length(smoke)
+  n.exp <- sum(smoke == "1")
+  n.unexp <- sum(smoke == "0")
+  coef = cf$coefficients["LH_smoke_status1","Estimate"]
+  se = cf$coefficients["LH_smoke_status1","Std. Error"]
+  p.value = cf$coefficients["LH_smoke_status1","Pr(>|t|)"]
   out = c(coef, se, p.value, N, n.exp, n.unexp) 
   names(out) = c("Beta","SE", "P", "N", "N.exp", "N.unexp"); return(out) 
 }

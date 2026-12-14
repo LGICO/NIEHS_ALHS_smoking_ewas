@@ -11,7 +11,7 @@ library(ggplot2)
 
 ############################################################################################################
 ## Current analysis paths
-analysis_root <- ""
+analysis_root <- "."
 significant_dir <- file.path(analysis_root,'output','significant_models')
 figure_dir <- file.path(analysis_root,'output','former_stratified','figures')
 dir.create(figure_dir,recursive=TRUE,showWarnings=FALSE)

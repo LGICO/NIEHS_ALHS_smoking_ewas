@@ -4,7 +4,7 @@ library(data.table)
 library(ggplot2)
 library(scales)
 
-project_dir <- ""
+project_dir <- "."
 output_dir <- file.path(project_dir, "output", "neutrophil_cessation")
 dir.create(output_dir, recursive=TRUE, showWarnings=FALSE)
 
